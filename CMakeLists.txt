@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.10)
 project(aoc)
 
+# Keep compile_commands.json current for clangd and other C++ tooling.
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# Outside a Nix package build, CMake omits the compiler's implicit library
+# directories from RPATH. Keep them so a binary built in `nix develop` can
+# find libstdc++ at runtime.
+set(CMAKE_BUILD_RPATH "${CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES}")
+
 add_compile_options(-O3 -flto -std=c++23 -DNDEBUG)
 add_link_options(-fuse-ld=lld)
 
@@ -32,7 +40,8 @@ add_compile_options(${Z3_COMPONENT_CXX_FLAGS})
 
 enable_testing()
 
-set(SOLNS "solutions-25")
+# set(SOLNS "solutions-25")
+set(SOLNS "solutions-26")
 
 file(GLOB SOLN_SRCS ${SOLNS}/*)
 foreach(src_dir ${SOLN_SRCS})
@@ -41,6 +50,9 @@ foreach(src_dir ${SOLN_SRCS})
     add_executable(${day} ${src})
     # target_include_directories(${name} PRIVATE ${Z3_CXX_INCLUDE_DIRS})
     target_link_libraries(${day} libOc ${Z3_LIBRARIES})
+    # Z3 is a Nix store library, which the dynamic linker does not search.
+    # Embed its directory in development executables' runtime search path.
+    set_property(TARGET ${day} APPEND PROPERTY BUILD_RPATH "$<TARGET_FILE_DIR:z3::libz3>")
     file(GLOB day_tests ${src_dir}/tests/*.in)
     foreach(infile ${day_tests})
         get_filename_component(test ${infile} NAME_WE)

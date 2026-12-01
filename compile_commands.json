@@ -1,18 +1,14 @@
 [
-  {
-    "arguments": [
-      "/usr/bin/clang++",
-      "-I/home/lvdv/git/aoc/libOc",
-      "-O3",
-      "-flto",
-      "-std=c++23",
-      "-c",
-      "-o",
-      "CMakeFiles/day_03.dir/solutions-25/day_03/day_03.cpp.o",
-      "/home/lvdv/git/aoc/solutions-25/day_03/day_03.cpp"
-    ],
-    "directory": "/home/lvdv/git/aoc",
-    "file": "/home/lvdv/git/aoc/solutions-25/day_03/day_03.cpp",
-    "output": "/home/lvdv/git/aoc/CMakeFiles/day_03.dir/solutions-25/day_03/day_03.cpp.o"
-  }
+{
+  "directory": "/home/lvdv/git/aoc",
+  "command": "/nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++  -I/home/lvdv/git/aoc/libOc -O3 -flto -std=c++23 -DNDEBUG -o CMakeFiles/libOc.dir/libOc/libOc/grid.cpp.o -c /home/lvdv/git/aoc/libOc/libOc/grid.cpp",
+  "file": "/home/lvdv/git/aoc/libOc/libOc/grid.cpp",
+  "output": "CMakeFiles/libOc.dir/libOc/libOc/grid.cpp.o"
+},
+{
+  "directory": "/home/lvdv/git/aoc",
+  "command": "/nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++  -I/home/lvdv/git/aoc/libOc -O3 -flto -std=c++23 -DNDEBUG -o CMakeFiles/day_01.dir/solutions-26/day_01/day_01.cpp.o -c /home/lvdv/git/aoc/solutions-26/day_01/day_01.cpp",
+  "file": "/home/lvdv/git/aoc/solutions-26/day_01/day_01.cpp",
+  "output": "CMakeFiles/day_01.dir/solutions-26/day_01/day_01.cpp.o"
+}
 ]
