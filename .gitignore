@@ -11,3 +11,4 @@ CTestTestfile.cmake
 .direnv*
 .cache*
 flake.lock
+day*
